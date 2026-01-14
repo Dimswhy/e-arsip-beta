@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Sistem Arsip Surat</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+/* MODE CETAK: hanya area tabel */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area, .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body class="bg-slate-100">
+
+<!-- SIDEBAR -->
+<div class="fixed left-0 top-0 h-screen w-64 bg-slate-900 text-white">
+  <div class="p-6 border-b border-slate-700">
+    <h1 class="text-xl font-bold">ARSIP SURAT</h1>
+    <p class="text-sm text-slate-400">Kwarran Pule</p>
+  </div>
+
+  <div class="p-4 space-y-2">
+    <button onclick="showPage('dashboard', this)" class="menu block w-full text-left px-4 py-2 rounded-xl bg-slate-800">Dashboard</button>
+    <button onclick="showPage('masuk', this)" class="menu block w-full text-left px-4 py-2 rounded-xl hover:bg-slate-800">Surat Masuk</button>
+    <button onclick="showPage('keluar', this)" class="menu block w-full text-left px-4 py-2 rounded-xl hover:bg-slate-800">Surat Keluar</button>
+    <button onclick="showPage('keputusan', this)" class="menu block w-full text-left px-4 py-2 rounded-xl hover:bg-slate-800">Surat Keputusan</button>
+    <button onclick="showPage('tambah', this)" class="menu block w-full text-left px-4 py-2 rounded-xl hover:bg-slate-800">Tambah Surat</button>
+  </div>
+</div>
+
+<!-- KONTEN -->
+<div class="ml-64 p-8">
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <h2 class="text-3xl font-bold mb-6">Dashboard</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-white p-6 rounded-2xl shadow">Surat Masuk<br><b class="text-3xl">120</b></div>
+    <div class="bg-white p-6 rounded-2xl shadow">Surat Keluar<br><b class="text-3xl">87</b></div>
+    <div class="bg-white p-6 rounded-2xl shadow">Surat Keputusan<br><b class="text-3xl">12</b></div>
+  </div>
+</div>
+
+<!-- SURAT MASUK -->
+<div id="masuk" class="hidden">
+  <div class="flex justify-between mb-4">
+    <h2 class="text-3xl font-bold">Surat Masuk</h2>
+    <button onclick="window.print()" class="bg-blue-600 text-white px-4 py-2 rounded-xl">Cetak</button>
+  </div>
+
+  <div class="print-area">
+    <table class="w-full bg-white rounded-2xl shadow overflow-hidden">
+      <thead class="bg-slate-100">
+        <tr>
+          <th class="p-3">No</th><th>Nomor</th><th>Tanggal</th><th>Perihal</th><th>File</th>
+        </tr>
+      </thead>
+      <tbody class="text-center">
+        <tr class="border-t">
+          <td class="p-3">1</td><td>001/SM/I/2026</td><td>14-01-2026</td><td>Undangan</td><td>Lihat</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SURAT KELUAR -->
+<div id="keluar" class="hidden">
+  <div class="flex justify-between mb-4">
+    <h2 class="text-3xl font-bold">Surat Keluar</h2>
+    <button onclick="window.print()" class="bg-blue-600 text-white px-4 py-2 rounded-xl">Cetak</button>
+  </div>
+
+  <div class="print-area">
+    <table class="w-full bg-white rounded-2xl shadow overflow-hidden">
+      <thead class="bg-slate-100">
+        <tr>
+          <th class="p-3">No</th><th>Nomor</th><th>Tanggal</th><th>Tujuan</th><th>File</th>
+        </tr>
+      </thead>
+      <tbody class="text-center">
+        <tr class="border-t">
+          <td class="p-3">1</td><td>005/SK/I/2026</td><td>15-01-2026</td><td>Kwarcab</td><td>Download</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SURAT KEPUTUSAN -->
+<div id="keputusan" class="hidden">
+  <div class="flex justify-between mb-4">
+    <h2 class="text-3xl font-bold">Surat Keputusan</h2>
+    <button onclick="window.print()" class="bg-blue-600 text-white px-4 py-2 rounded-xl">Cetak</button>
+  </div>
+
+  <div class="print-area">
+    <table class="w-full bg-white rounded-2xl shadow overflow-hidden">
+      <thead class="bg-slate-100">
+        <tr>
+          <th class="p-3">No</th><th>Nomor SK</th><th>Tanggal</th><th>Tentang</th><th>File</th>
+        </tr>
+      </thead>
+      <tbody class="text-center">
+        <tr class="border-t">
+          <td class="p-3">1</td><td>01/SK-KWARAN/I/2026</td><td>10-01-2026</td><td>Pengurus</td><td>Lihat</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TAMBAH SURAT -->
+<div id="tambah" class="hidden">
+  <h2 class="text-3xl font-bold mb-6">Tambah Surat</h2>
+  <div class="bg-white p-6 rounded-2xl shadow max-w-xl">
+    <form class="space-y-4">
+      <select class="w-full border p-3 rounded-xl">
+        <option>Surat Masuk</option>
+        <option>Surat Keluar</option>
+        <option>Surat Keputusan</option>
+      </select>
+      <input type="text" placeholder="Nomor Surat" class="w-full border p-3 rounded-xl">
+      <input type="date" class="w-full border p-3 rounded-xl">
+      <input type="text" placeholder="Perihal / Tentang" class="w-full border p-3 rounded-xl">
+      <input type="file" class="w-full border p-3 rounded-xl">
+      <button class="bg-blue-600 text-white px-6 py-3 rounded-xl">Simpan</button>
+    </form>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showPage(id, el) {
+  document.querySelectorAll('.ml-64 > div').forEach(div => div.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+
+  document.querySelectorAll('.menu').forEach(btn => btn.classList.remove('bg-slate-800'));
+  el.classList.add('bg-slate-800');
+}
+</script>
+
+</body>
+</html>
